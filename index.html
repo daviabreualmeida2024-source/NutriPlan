@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPOO — Gerador de Planos Alimentares</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>NutriPlan</h1>
+        <p>Gerador e calculadora de planos alimentares</p>
+    </header>
+
+    <main class="layout">
+        <section class="painel">
+            <h2>1. Perfil nutricional</h2>
+            <form id="form-perfil" novalidate>
+                <label>Nome
+                    <input name="nome" type="text" value="Ana" required>
+                </label>
+
+                <div class="linha">
+                    <label>Sexo
+                        <select name="sexo">
+                            <option value="F">Feminino</option>
+                            <option value="M">Masculino</option>
+                        </select>
+                    </label>
+                    <label>Idade
+                        <input name="idade" type="number" value="25">
+                    </label>
+                </div>
+
+                <div class="linha">
+                    <label>Peso (kg)
+                        <input name="peso" type="number" step="0.1" value="65">
+                    </label>
+                    <label>Altura (cm)
+                        <input name="altura" type="number" value="168">
+                    </label>
+                </div>
+
+                <label>Nível de atividade
+                    <select name="nivelAtividade">
+                        <option value="sedentario">Sedentário</option>
+                        <option value="leve">Leve (1–3x/semana)</option>
+                        <option value="moderado" selected>Moderado (3–5x/semana)</option>
+                        <option value="intenso">Intenso (6–7x/semana)</option>
+                        <option value="atleta">Atleta</option>
+                    </select>
+                </label>
+
+                <p id="erro-perfil" class="erro" role="alert"></p>
+                <button type="submit" class="btn-primario">Salvar perfil e gerar plano</button>
+            </form>
+
+            <h2>2. Objetivo</h2>
+            <div class="segmentado" id="seletor-estrategia">
+                <button type="button" data-estrategia="cutting">Cutting</button>
+                <button type="button" data-estrategia="manutencao" class="ativo">Manutenção</button>
+                <button type="button" data-estrategia="bulking">Bulking</button>
+            </div>
+
+            <h2>3. Tipo de dieta </h2>
+            <div class="segmentado" id="seletor-refeicao">
+                <button type="button" data-refeicao="padrao" class="ativo">Padrão</button>
+                <button type="button" data-refeicao="lowcarb">Low Carb</button>
+                <button type="button" data-refeicao="vegana">Vegana</button>
+            </div>
+        </section>
+
+        <section class="resultado">
+            <div id="vazio" class="vazio">Preencha o perfil e clique em <strong>Salvar perfil e gerar plano</strong>.</div>
+
+            <div id="plano" hidden>
+                <div class="cabecalho-plano">
+                    <div>
+                        <span class="etiqueta" id="r-estrategia"></span>
+                        <span class="etiqueta etiqueta-dieta" id="r-dieta"></span>
+                        <p id="r-descricao" class="descricao"></p>
+                    </div>
+                </div>
+
+                <div class="metricas">
+                    <div class="metrica"><span>TMB</span><strong id="r-tmb"></strong><small>kcal/dia</small></div>
+                    <div class="metrica"><span>Gasto total</span><strong id="r-get"></strong><small>kcal/dia</small></div>
+                    <div class="metrica destaque"><span>Meta diária</span><strong id="r-meta"></strong><small>kcal/dia</small></div>
+                    <div class="metrica"><span>IMC</span><strong id="r-imc"></strong><small id="r-imc-faixa"></small></div>
+                </div>
+
+                <div class="macros-totais">
+                    <h3>Macros do dia</h3>
+                    <div class="barra" id="r-barra"></div>
+                    <ul class="legenda" id="r-legenda"></ul>
+                </div>
+
+                <div class="refeicoes" id="r-refeicoes"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/modelo/PerfilNutricional.js"></script>
+    <script src="js/estrategias/EstrategiaDieta.js"></script>
+    <script src="js/estrategias/EstrategiasConcretas.js"></script>
+    <script src="js/refeicoes/Refeicao.js"></script>
+    <script src="js/refeicoes/RefeicoesConcretas.js"></script>
+    <script src="js/plano/PlanoAlimentar.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
